@@ -1,0 +1,220 @@
+{
+ "_comment": "夕焼けの空。座標 x=東 y=上 z=南。色は線形 sRGB。使い方と式の説明は docs/sky.md",
+ "pano": {
+  "file": "pano.bin",
+  "width": 8192,
+  "height": 2048,
+  "format": "RGB9E5 (uint32 LE) = THREE.RGBFormat + THREE.UnsignedInt5999Type, 1行目=真上, flipY=false, LinearFilter, mipmap なし, wrapS=Repeat wrapT=ClampToEdge",
+  "small": {
+   "file": "pano_1k.bin",
+   "width": 1024,
+   "height": 256
+  }
+ },
+ "mapping": {
+  "theta_min_deg": -6.0,
+  "theta_span_deg": 96.0,
+  "power": 1.5,
+  "glsl": "vec2 skyUV(vec3 d){ float u=fract(atan(d.x,d.z)/6.28318530718); float th=degrees(asin(clamp(d.y,-1.,1.))); float v=1.-pow(clamp((th+6.)/96.,0.,1.),2./3.); return vec2(u,v); }",
+  "glsl_inverse": "vec3 skyDir(vec2 uv){ float p=6.28318530718*uv.x, t=radians(-6.+96.*pow(1.-uv.y,1.5)); return vec3(sin(p)*cos(t),sin(t),cos(p)*cos(t)); }",
+  "js": "skyUV=(x,y,z)=>{const u=((Math.atan2(x,z)/(2*Math.PI))%1+1)%1, th=Math.asin(Math.max(-1,Math.min(1,y)))*180/Math.PI; return [u,1-Math.pow(Math.max(0,Math.min(1,(th+6)/96)),2/3)];}"
+ },
+ "sun": {
+  "direction": [
+   -0.90214,
+   0.09585,
+   0.42066
+  ],
+  "elevation_deg": 5.5,
+  "uv": [
+   0.819442,
+   0.756994
+  ],
+  "irradiance": [
+   5.4,
+   2.35,
+   0.62
+  ],
+  "_irradiance": "DirectionalLight の color*intensity にそのまま使う（太陽に正対する面の照度）",
+  "color_normalized": [
+   1.0,
+   0.4352,
+   0.1148
+  ],
+  "intensity": 5.4,
+  "disk_radius_deg": 0.8,
+  "disk_radiance": [
+   90,
+   52,
+   16
+  ],
+  "_disk": "円盤は絵に入っていない。画面に描く時の見かけの半径と明るさの目安（ブルーム前）"
+ },
+ "ambient": {
+  "sh": [
+   [
+    0.45122,
+    0.24493,
+    0.28286
+   ],
+   [
+    0.19789,
+    0.1394,
+    0.22925
+   ],
+   [
+    0.10611,
+    0.02324,
+    -0.01306
+   ],
+   [
+    -0.12787,
+    -0.02408,
+    0.0155
+   ],
+   [
+    -0.0603,
+    -0.00982,
+    0.01382
+   ],
+   [
+    0.09407,
+    0.02168,
+    -0.01341
+   ],
+   [
+    0.07958,
+    0.01658,
+    -0.01736
+   ],
+   [
+    -0.0361,
+    -0.00328,
+    0.01371
+   ],
+   [
+    0.15887,
+    0.04384,
+    -0.01206
+   ]
+  ],
+  "_sh": "THREE.LightProbe と同じ並び（放射輝度の球面調和 9係数×RGB）。直射日光は含まない。山の影と地面の照り返しを含む",
+  "sky_irradiance_up": [
+   0.5267,
+   0.3492,
+   0.5129
+  ],
+  "ground_bounce_radiance": [
+   0.0332,
+   0.0174,
+   0.0109
+  ],
+  "zenith": [
+   0.1162,
+   0.0797,
+   0.1361
+  ]
+ },
+ "fog": {
+  "azimuth_step_deg": 22.5,
+  "_fog": "k番目は方位 phi=22.5*k 度（0=南 90=東 180=北 270=西）を中心にした地平線の色",
+  "horizon16": [
+   [
+    0.6891,
+    0.2121,
+    0.1071
+   ],
+   [
+    0.5932,
+    0.2099,
+    0.1317
+   ],
+   [
+    0.3268,
+    0.1463,
+    0.1305
+   ],
+   [
+    0.227,
+    0.118,
+    0.1259
+   ],
+   [
+    0.205,
+    0.1147,
+    0.1326
+   ],
+   [
+    0.1835,
+    0.1108,
+    0.1366
+   ],
+   [
+    0.2018,
+    0.1153,
+    0.1357
+   ],
+   [
+    0.2407,
+    0.1261,
+    0.1352
+   ],
+   [
+    0.4539,
+    0.1838,
+    0.145
+   ],
+   [
+    0.6253,
+    0.2225,
+    0.1363
+   ],
+   [
+    0.7206,
+    0.2289,
+    0.1193
+   ],
+   [
+    0.9365,
+    0.2409,
+    0.082
+   ],
+   [
+    1.4125,
+    0.2958,
+    0.0348
+   ],
+   [
+    2.0289,
+    0.5146,
+    0.0353
+   ],
+   [
+    1.3681,
+    0.2929,
+    0.0392
+   ],
+   [
+    0.9637,
+    0.2372,
+    0.0709
+   ]
+  ],
+  "ridge_base": [
+   0.098,
+   0.118,
+   0.172
+  ],
+  "ridge_sun": [
+   1.25,
+   0.25,
+   0.012
+  ],
+  "_ridge": "山なみと自分の間の空気の色。docs/sky.md の ridgeFog() で使う"
+ },
+ "exposure": {
+  "aces": 1.0,
+  "agx": 1.15,
+  "_": "three.js の toneMappingExposure の目安"
+ }
+}
